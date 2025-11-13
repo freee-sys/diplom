@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package bnet.virtual.v1;
+
+option go_package = "bnet/core/proto/bnet/virtual/v1;virtualv1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+message VirtualInterface {
+  string id = 1;
+  string name = 2;
+  string type = 3;
+  double bandwidth_mbps = 4;
+  uint32 mtu = 5;
+  string mac = 6;
+  string description = 7;
+}
+
+message VirtualNetworkElement {
+  string id = 1;
+  string group_id = 2;
+  string name = 3;
+  string ip_address = 4;
+  string vendor = 5;
+  string model = 6;
+  string type = 7;
+  string description = 8;
+  repeated VirtualInterface interfaces = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+message CreateVirtualNeRequest {
+  VirtualNetworkElement element = 1;
+}
+
+message UpdateVirtualNeRequest {
+  string id = 1;
+  VirtualNetworkElement element = 2;
+}
+
+message DeleteVirtualNeRequest {
+  string id = 1;
+}
+
+message GetVirtualNeRequest {
+  string id = 1;
+}
+
+message VirtualNeResponse {
+  VirtualNetworkElement element = 1;
+}
+
+service VirtualNeService {
+  rpc CreateVirtualNe(CreateVirtualNeRequest) returns (VirtualNeResponse);
+  rpc UpdateVirtualNe(UpdateVirtualNeRequest) returns (VirtualNeResponse);
+  rpc DeleteVirtualNe(DeleteVirtualNeRequest) returns (google.protobuf.Empty);
+  rpc GetVirtualNe(GetVirtualNeRequest) returns (VirtualNeResponse);
+}
